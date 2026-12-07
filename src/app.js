@@ -132,7 +132,8 @@ export class App {
     this.audio.stop(); // 切换车型时停止播放
     this.screenFocus = false;
     this.ui.setScreenFocus(false);
-    this.ui.setLoading(true, 0, def.name, '正在加载官方 3D 模型…');
+    const loadText = () => (isRemote() ? '正在从线上素材仓库下载官方 3D 模型…' : '正在加载官方 3D 模型…');
+    this.ui.setLoading(true, 0, def.name, loadText());
     await new Promise((r) => setTimeout(r, 40)); // 让加载界面先刷新
     await this._resolveAssets(def); // 本地没有素材就改用远程素材仓库
     try {
@@ -143,7 +144,7 @@ export class App {
       const car = new Car(def);
       await car.load({
         noPatch: new URLSearchParams(location.search).has('nopatch'),
-        onProgress: (p) => this.ui.setLoading(true, p * 0.92, def.name, '正在加载官方 3D 模型…'),
+        onProgress: (p) => this.ui.setLoading(true, p * 0.92, def.name, loadText()),
       });
       this.car = car;
       this.modelId = id;
