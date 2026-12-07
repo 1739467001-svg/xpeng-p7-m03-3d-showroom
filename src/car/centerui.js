@@ -3,6 +3,7 @@
 // 立即模式：每次绘制时重建点击热区，点击 / 悬停用 UV 坐标命中热区后执行对应动作。
 // 逻辑分辨率 1024×640（实际画布按比例放大），热区坐标一律用逻辑坐标。
 import { OFFICIAL } from '../models/official.js';
+import { assetUrl } from '../core/assetbase.js';
 
 const FONT = '"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif';
 const W = 1024;
@@ -160,7 +161,7 @@ export class CenterUI {
     for (const o of list) {
       if (this.images.has(o.image)) continue;
       const img = new Image();
-      img.src = o.image;
+      img.src = assetUrl(o.image); // 线上演示时官方色卡图来自素材仓库
       this.images.set(o.image, img);
     }
   }
