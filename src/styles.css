@@ -253,7 +253,7 @@ input[type='range']::-moz-range-thumb { width: 12px; height: 12px; border-radius
 .notice-cta:hover { background: rgba(77, 163, 255, 0.32); border-color: rgba(77, 163, 255, 0.75); }
 .notice-hint { margin-top: 10px; text-align: center; font-size: 11px; color: var(--dim); }
 /* 多版本公告：左右滑动 / 按钮切换 */
-.notice-viewport { overflow: hidden; }
+.notice-viewport { overflow: hidden; touch-action: pan-y; }
 .notice-track { display: flex; align-items: stretch; transition: transform 0.34s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .notice-page { flex: 0 0 100%; min-width: 0; }
 .notice-page .notice-points { margin-bottom: 0; }
