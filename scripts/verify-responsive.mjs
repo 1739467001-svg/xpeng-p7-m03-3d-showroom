@@ -130,6 +130,43 @@ for (const vp of VIEWPORTS) {
   ok(`${vp.name} 公告内容完整`, notice.text && notice.points >= 2, `要点 ${notice.points} 条`);
   ok(`${vp.name} 公告框在视口内`, notice.boxInView === true);
   ok(`${vp.name} 公告按钮可点`, notice.ctaReachable === true, notice.ctaLabel);
+  // 多版本公告：左右滑动 / 箭头都能切换版本
+  const multi = await page.evaluate(() => {
+    const el = document.querySelector('.notice');
+    if (!el) return { count: 0 };
+    const pages = [...el.querySelectorAll('.notice-page')];
+    const dots = [...el.querySelectorAll('.notice-dot')];
+    const onIdx = () => dots.findIndex((d) => d.classList.contains('on'));
+    const versions = pages.map((p) => p.dataset.version);
+    el.querySelector('.notice-next')?.click();
+    const afterNext = { i: onIdx(), tag: pages[1]?.querySelector('.notice-tag')?.textContent?.trim() };
+    const vp = el.querySelector('.notice-viewport');
+    const swipe = (x0, x1) => {
+      vp.dispatchEvent(new PointerEvent('pointerdown', { clientX: x0, clientY: 200, bubbles: true }));
+      vp.dispatchEvent(new PointerEvent('pointerup', { clientX: x1, clientY: 202, bubbles: true }));
+    };
+    swipe(300, 120);            // 左滑 → 下一版
+    const afterSwipeNext = { i: onIdx() };
+    swipe(120, 300);            // 右滑 → 上一版
+    const afterSwipePrev = { i: onIdx() };
+    // 翻到第 2 页后，当前页应与视口左边缘对齐，其余页必须移出可视区
+    // （测量的瞬间关掉过渡动画，否则量到的是动画中途的位置）
+    const track = vp.querySelector('.notice-track');
+    track.style.transition = 'none';
+    el.querySelector('.notice-next')?.click();
+    const vr = vp.getBoundingClientRect();
+    const p1 = pages[1].getBoundingClientRect();
+    const p0 = pages[0].getBoundingClientRect();
+    const aligned = Math.abs(p1.left - vr.left) < 2 && p1.right <= vr.right + 2 && p0.right <= vr.left + 2;
+    const alignInfo = `p1.left=${p1.left.toFixed(0)} vp.left=${vr.left.toFixed(0)} p0.right=${p0.right.toFixed(0)}`;
+    el.querySelector('.notice-prev')?.click();
+    return { count: pages.length, versions, afterNext, afterSwipeNext, afterSwipePrev, aligned, alignInfo };
+  });
+  ok(`${vp.name} 公告含多个版本`, multi.count >= 2, `${multi.count} 页：${multi.versions.join(' / ')}`);
+  ok(`${vp.name} 公告箭头切版本`, multi.afterNext && multi.afterNext.i === 1, `切到 ${multi.afterNext?.tag}`);
+  ok(`${vp.name} 公告翻页后当前页对齐且不串页`, multi.aligned === true, multi.alignInfo || '');
+  ok(`${vp.name} 公告左右滑动切版本`, multi.afterSwipeNext?.i === 1 && multi.afterSwipePrev?.i === 0,
+    `左滑→${multi.afterSwipeNext?.i} 右滑→${multi.afterSwipePrev?.i}`);
 
   // 关掉公告，等它真正从 DOM 移除
   await page.evaluate(() => document.querySelector('.notice-cta')?.click());

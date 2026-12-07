@@ -252,6 +252,23 @@ input[type='range']::-moz-range-thumb { width: 12px; height: 12px; border-radius
 .notice-cta { width: 100%; height: 42px; border-radius: 11px; font-size: 13.5px; font-weight: 600; color: #fff; background: rgba(77, 163, 255, 0.2); border: 1px solid rgba(77, 163, 255, 0.5); transition: background 0.16s, border-color 0.16s; }
 .notice-cta:hover { background: rgba(77, 163, 255, 0.32); border-color: rgba(77, 163, 255, 0.75); }
 .notice-hint { margin-top: 10px; text-align: center; font-size: 11px; color: var(--dim); }
+/* 多版本公告：左右滑动 / 按钮切换 */
+.notice-viewport { overflow: hidden; }
+.notice-track { display: flex; align-items: stretch; transition: transform 0.34s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.notice-page { flex: 0 0 100%; min-width: 0; }
+.notice-page .notice-points { margin-bottom: 0; }
+.notice-nav { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 16px 0 0; }
+.notice-nav.is-single { display: none; }
+.notice-arrow {
+  width: 30px; height: 30px; flex: none; border-radius: 9px; font-size: 17px; line-height: 1;
+  color: #cfd6de; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line-strong);
+  transition: background 0.16s, opacity 0.16s;
+}
+.notice-arrow:hover:not(:disabled) { background: rgba(77, 163, 255, 0.2); color: #fff; }
+.notice-arrow:disabled { opacity: 0.3; cursor: default; }
+.notice-dots { display: flex; align-items: center; gap: 7px; }
+.notice-dot { width: 7px; height: 7px; padding: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.22); border: none; transition: width 0.2s, background 0.2s; }
+.notice-dot.on { width: 20px; border-radius: 4px; background: var(--accent); }
 
 /* ───────── 加载 ───────── */
 .loading { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(ellipse at center, rgba(6, 8, 11, 0.55), rgba(6, 8, 11, 0.92)); transition: opacity 0.45s; z-index: 40; }
@@ -385,6 +402,8 @@ input[type='range']::-moz-range-thumb { width: 12px; height: 12px; border-radius
   .notice-lead { font-size: 13px; }
   .notice-points li { font-size: 12.5px; }
   .notice-cta { height: 46px; font-size: 14px; }
+  .notice-arrow { width: 34px; height: 34px; }
+  .notice-dot { width: 8px; height: 8px; }
   .hotspot { width: 26px; height: 26px; margin: -13px 0 0 -13px; font-size: 10px; box-shadow: 0 0 0 3px rgba(77, 163, 255, 0.12); }
   .hotspot .tip { display: none; }
   .vitals .nums b { font-size: 18px; }
