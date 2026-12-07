@@ -172,6 +172,38 @@ export class UI {
     this.el.loadBar.style.width = Math.round(Math.min(1, progress) * 100) + '%';
   }
 
+  /**
+   * 模型文件缺失（开源版不含官方模型）：给访客一个可读的说明，
+   * 而不是丢一个原始报错。线上 Pages 演示必然走这条路。
+   */
+  showAssetsMissing(def, errText) {
+    let el = this.root.querySelector('.asset-missing');
+    if (!el) {
+      el = document.createElement('div');
+      el.className = 'asset-missing';
+      this.root.appendChild(el);
+    }
+    el.innerHTML = `
+      <div class="am-box">
+        <button class="am-close" type="button" aria-label="关闭">×</button>
+        <div class="am-title">3D 模型文件未随仓库分发</div>
+        <div class="am-lead">这是开源代码的在线演示。车身、轮毂、色板与环境光等素材版权归小鹏汽车所有，未获授权不随代码分发，所以线上版本没有模型可加载。</div>
+        <div class="am-steps">
+          <div><b>1</b> 克隆仓库</div>
+          <div><b>2</b> 按 README「获取官方模型」把文件放进 <code>assets/models/</code>、<code>assets/hdr/</code>、<code>assets/official/</code></div>
+          <div><b>3</b> 运行 <code>node scripts/serve.mjs</code>，本地打开就是完整整车</div>
+        </div>
+        <div class="am-links">
+          <a href="https://github.com/cjyhhstudio-glithh/xpeng-p7-simulation#获取官方模型" target="_blank" rel="noreferrer">获取官方模型</a>
+          <a href="https://github.com/cjyhhstudio-glithh/xpeng-p7-simulation" target="_blank" rel="noreferrer">查看源码</a>
+        </div>
+        <div class="am-note">界面、响应式适配与体验公告都能正常看；关掉这个提示即可继续浏览界面。${errText ? '<div class="am-err">技术信息：' + esc(errText) + '</div>' : ''}</div>
+      </div>
+    `;
+    el.classList.add('on');
+    el.querySelector('.am-close').onclick = () => el.classList.remove('on');
+  }
+
   // ───────── 车型 ─────────
   setModels(list, current) {
     this.el.tabs.innerHTML = list.map((m) => `<button data-act="model" data-arg="${m.id}" class="${m.id === current ? 'on' : ''}" data-off="${m.ready ? '' : '1'}" ${m.ready ? '' : 'disabled'} title="${esc(m.note || '')}"><i class="dot"></i>${esc(m.name)}</button>`).join('');

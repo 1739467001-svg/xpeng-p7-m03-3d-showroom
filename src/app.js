@@ -186,6 +186,8 @@ export class App {
       }
     } catch (err) {
       console.error(err);
+      // 开源版没有官方模型文件：给访客一句人话，而不是原始报错
+      this.ui.showAssetsMissing(def, String(err?.message || err));
       window.__showError?.(`加载 ${def.name} 失败：${err.message || err}`);
     } finally {
       this.ui.setLoading(false);
