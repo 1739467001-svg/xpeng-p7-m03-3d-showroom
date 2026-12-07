@@ -1,0 +1,20 @@
+# 依赖与构建产物
+node_modules/
+dist/
+
+# 小鹏官方 3D 模型与素材 —— 版权归小鹏汽车所有，未获授权不入库。
+# 获取方式见 README「获取官方模型」一节。
+assets/models/
+assets/official/
+assets/hdr/
+
+# 研究用目录（官网接口存档 / GLB 体检报告 / 原始素材 / 验证截图）
+dev/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 本地临时
+*.log
+tmp/

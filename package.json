@@ -1,0 +1,15 @@
+{
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.187.0"
+  },
+  "name": "xpeng-p7-3d",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "小鹏 P7 · MONA M03 · 3D 结构可视化 · 健康管家座舱演示（MiniMax M4 测试 Demo）",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs"
+  }
+}
