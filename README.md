@@ -14,9 +14,18 @@
 
 GitHub Pages：https://cjyhhstudio-glithh.github.io/xpeng-p7-simulation/
 
-> 线上版本只跑**代码**：3D 模型、官方色板与环境光因版权归小鹏汽车，未随仓库分发，
-> 所以网页上会显示一张「3D 模型文件未随仓库分发」的说明卡（可关闭），
-> 界面、响应式适配与体验公告都能正常看。想看完整车模，按下面「获取官方模型」本地跑。
+线上与本地**完全一致**：模型、官方色板、HDR 环境光都从公开的素材仓库加载，
+车型切换、开合、剖切、座舱视角、中控屏音乐、官方配置页签全部可用。
+
+> 素材仓库：[cjyhhstudio-glithh/xpeng-p7-assets](https://github.com/cjyhhstudio-glithh/xpeng-p7-assets)（只存素材，不含代码；
+> 素材来自小鹏官网配置器，版权归小鹏汽车所有）。
+
+加载策略（`src/core/assetbase.js`）：
+
+1. **本地优先**：本地存在 `assets/` 就直接用本地文件，零网络开销。
+2. **缺失自动切远程**：本地没有就并行探测三个源（素材仓库 Pages / raw.githubusercontent / jsDelivr），
+   谁先响应就用谁——各地到 GitHub 的快慢差很多，不写死一个地址。
+3. **远程也失败**：显示一张「3D 模型文件未随仓库分发」的说明卡，给出本地运行三步指引。
 
 ---
 

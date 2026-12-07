@@ -7,6 +7,7 @@ import { SPECS, HOTSPOTS } from './models/specs.js';
 import { UI } from './ui/ui.js';
 import * as geo from './car/geo.js';
 import { SynthPlayer } from './car/audio.js';
+import { hasLocal, setRemote, isRemote, pickRemoteBase } from './core/assetbase.js';
 
 const PARTS = ['doorFL', 'doorFR', 'doorRL', 'doorRR', 'hood', 'trunk']; // 各车型按实际铰链取子集
 const DEFAULT_FEATURES = { head: true, tail: true, hazard: false, cabin: true, charge: false, spoiler: false, scissor: false, sensors: false, air: false, massage: false, zeroG: false, hdr: true };
@@ -102,6 +103,25 @@ export class App {
     );
   }
 
+  // ───────────────────────── 素材来源 ─────────────────────────
+  /**
+   * 本地有素材就用本地；没有（开源版仓库 / 线上 Pages）就切到远程素材仓库，
+   * 这样线上演示和本地跑出来完全一样。
+   */
+  async _resolveAssets(def) {
+    if (this._assetMode) return;
+    const local = (await hasLocal(def.body)) && (await hasLocal(def.hdr));
+    if (local) {
+      setRemote(false);
+      this._assetMode = 'local';
+      return;
+    }
+    const base = await pickRemoteBase(def.body); // 多个源里挑响应最快的
+    setRemote(true);
+    this._assetMode = 'remote';
+    console.info('[app] 本地没有官方模型，改用远程素材仓库：', base);
+  }
+
   // ───────────────────────── 车型 ─────────────────────────
   async setModel(id) {
     const def = MODELS[id];
@@ -114,6 +134,7 @@ export class App {
     this.ui.setScreenFocus(false);
     this.ui.setLoading(true, 0, def.name, '正在加载官方 3D 模型…');
     await new Promise((r) => setTimeout(r, 40)); // 让加载界面先刷新
+    await this._resolveAssets(def); // 本地没有素材就改用远程素材仓库
     try {
       if (this.car) {
         this.car.dispose();

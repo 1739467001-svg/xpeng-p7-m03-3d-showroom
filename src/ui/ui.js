@@ -1,6 +1,7 @@
 // 界面层：顶栏车型切换、左侧信息面板、右侧控制面板、底部视角栏、热点与字幕。
 import { OFFICIAL } from '../models/official.js';
 import { showNotice } from './notice.js';
+import { assetUrl } from '../core/assetbase.js';
 const ICON = {
   play: '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.8v10.4a.6.6 0 0 0 .92.5l8-5.2a.6.6 0 0 0 0-1L5.42 2.3a.6.6 0 0 0-.92.5z"/></svg>',
   pin: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 14s4.5-4.1 4.5-7.6A4.5 4.5 0 0 0 3.5 6.4C3.5 9.9 8 14 8 14z"/><circle cx="8" cy="6.4" r="1.6"/></svg>',
@@ -240,7 +241,7 @@ export class UI {
     const off = OFFICIAL[def.id] || {};
     const offIcon = (id, list) => {
       const o = (list || []).find((x) => x.id === id && x.kind === 'icon' && !x.livery && !x.matte);
-      return o ? o.image : '';
+      return o ? assetUrl(o.image) : '';
     };
     const sw = (list, act, cur, icons) =>
       list
@@ -254,7 +255,7 @@ export class UI {
     const yuan = (v) => (v ? '¥' + v.toLocaleString('zh-CN') : '标配');
     const offCard = (o) =>
       '<div class="offitem">' +
-      (o.image ? '<img src="' + o.image + '" alt="" loading="lazy">' : '') +
+      (o.image ? '<img src="' + assetUrl(o.image) + '" alt="" loading="lazy">' : '') +
       '<div><b>' + esc(o.name) + '</b>' +
       (o.desc ? '<p>' + esc(o.desc) + '</p>' : '') +
       '<span>' + yuan(o.price) + (o.origin && o.origin !== o.price ? ' · 原价 ' + yuan(o.origin) : '') + '</span></div></div>';
