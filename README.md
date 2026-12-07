@@ -1,5 +1,8 @@
 # 小鹏 P7 · MONA M03 · 3D 车型可视化
 
+[![MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![repo](https://img.shields.io/badge/github-1739467001-svg%2Fxpeng-p7-m03-3d-showroom-181717?logo=github)](https://github.com/1739467001-svg/xpeng-p7-m03-3d-showroom)
+
 > MIT 协议开源。仓库不含 3D 模型文件（版权归小鹏汽车），获取方式见「获取官方模型」。
 
 把「小鹏 P7」和「MONA M03」放进一个独立的小项目里：在展厅空间里把这两款车做成可交互的 3D 结构——四门 / 机盖 / 尾门可以逐个打开，P7 的鹏翼版前排剪刀门与主动升降尾翼可以演示，进到座舱里看主驾、副驾、后排的视角，中控屏 / 仪表 / 后排屏 / AR-HUD 上有实时 UI，"健康管家"相关的座舱传感器可以叠加显示，车身可以透视、剖切、分解到底盘。
