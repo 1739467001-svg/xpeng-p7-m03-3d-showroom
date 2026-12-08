@@ -116,7 +116,7 @@ export class App {
       this._assetMode = 'local';
       return;
     }
-    const base = await pickRemoteBase(def.body); // 多个源里挑响应最快的
+    const base = await pickRemoteBase(def.body); // 多个源（含 ?assets= 指定的）里挑响应最快的
     setRemote(true);
     this._assetMode = 'remote';
     console.info('[app] 本地没有官方模型，改用远程素材仓库：', base);

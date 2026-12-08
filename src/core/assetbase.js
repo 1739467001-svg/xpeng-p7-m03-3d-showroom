@@ -6,12 +6,29 @@
 // 各地网络到 GitHub 的快慢差很多，不写死一个地址。
 import * as THREE from 'three';
 
-/** 远程素材候选源（同一份素材的三个分发地址）。 */
+/**
+ * 远程素材候选源（同一份素材的多个分发地址）。
+ * 顺序无所谓——启动时会并行探测，谁先响应且可用就用谁。
+ * 把自己的 CDN / 对象存储地址加到最前面即可（例如国内更快的边缘平台）。
+ */
 export const REMOTE_BASES = [
   'https://cjyhhstudio-glithh.github.io/xpeng-p7-assets/',
   'https://raw.githubusercontent.com/cjyhhstudio-glithh/xpeng-p7-assets/main/',
   'https://cdn.jsdelivr.net/gh/cjyhhstudio-glithh/xpeng-p7-assets@main/',
 ];
+
+/**
+ * 允许用 URL 参数临时指定素材源，方便测试自己的部署地址：
+ * 例：index.html?assets=https://xxx.pages.edgeone.ai/ 
+ */
+export function queryBase() {
+  try {
+    const v = new URLSearchParams(location.search).get('assets');
+    return v && /^https?:\/\//.test(v) ? v.replace(/\/$/, '/') : '';
+  } catch {
+    return '';
+  }
+}
 
 let remote = false;
 let base = REMOTE_BASES[0];
@@ -67,8 +84,9 @@ export async function pickRemoteBase(samplePath, timeout = 8000) {
       clearTimeout(timer);
     }
   };
-  const found = await Promise.all(REMOTE_BASES.map(probe));
+  const candidates = [queryBase(), ...REMOTE_BASES].filter(Boolean);
+  const found = await Promise.all(candidates.map(probe));
   const ok = found.find(Boolean);
-  base = ok || REMOTE_BASES[0];
+  base = ok || candidates[0] || REMOTE_BASES[0];
   return base;
 }
