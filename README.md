@@ -12,6 +12,12 @@
 
 ## 在线演示
 
+国内主地址（EdgeOne Pages，腾讯云）：`https://xpeng-p7-simulation-jnojfwfl.zh-cn.edgeone.cool/`
+（新项目默认有访问门禁，需在 EdgeOne 控制台放行后才公开）
+
+海外/仓库呈现地址（GitHub Pages）：https://cjyhhstudio-glithh.github.io/xpeng-p7-simulation/
+
+
 GitHub Pages：https://cjyhhstudio-glithh.github.io/xpeng-p7-simulation/
 
 线上与本地**完全一致**：模型、官方色板、HDR 环境光都从公开的素材仓库加载，
