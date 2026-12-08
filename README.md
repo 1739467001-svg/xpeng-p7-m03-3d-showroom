@@ -1,7 +1,7 @@
 # 小鹏 P7 · MONA M03 · 3D 车型可视化
 
 [![MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![repo](https://img.shields.io/badge/github-1739467001-svg%2Fxpeng-p7-m03-3d-showroom-181717?logo=github)](https://github.com/1739467001-svg/xpeng-p7-m03-3d-showroom)
+[![repo](https://img.shields.io/badge/GitHub-cjyhhstudio--glithh%2Fxpeng--p7--simulation-181717?logo=github)](https://github.com/cjyhhstudio-glithh/xpeng-p7-simulation)
 
 > MIT 协议开源。仓库不含 3D 模型文件（版权归小鹏汽车），获取方式见「获取官方模型」。
 
