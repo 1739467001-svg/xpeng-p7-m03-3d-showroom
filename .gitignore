@@ -15,6 +15,9 @@ dev/
 .DS_Store
 Thumbs.db
 
+# EdgeOne CLI 本地凭据
+.edgeone/
+
 # 本地临时
 *.log
 tmp/
