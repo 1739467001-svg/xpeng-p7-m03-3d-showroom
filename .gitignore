@@ -21,3 +21,9 @@ Thumbs.db
 # 本地临时
 *.log
 tmp/
+
+# Tencent Cloud EdgeOne
+.env
+.edgeone/*
+.tef_dist/*
+  
