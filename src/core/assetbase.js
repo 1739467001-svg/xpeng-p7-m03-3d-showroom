@@ -12,8 +12,8 @@ import * as THREE from 'three';
  * 把自己的 CDN / 对象存储地址加到最前面即可（例如国内更快的边缘平台）。
  */
 export const REMOTE_BASES = [
-  // EdgeOne Pages（腾讯云，chinese-mainland 区域）——国内最快
-  'https://xpeng-p7-assets-gohr6fur.zh-cn.edgeone.cool/',
+  // EdgeOne Pages（腾讯云，全球可用区 = 免 ICP 备案）——绑自有域名后用它
+  'https://xpeng-p7-media-atunxf2d.edgeone.run/',
   'https://cjyhhstudio-glithh.github.io/xpeng-p7-assets/',
   'https://raw.githubusercontent.com/cjyhhstudio-glithh/xpeng-p7-assets/main/',
   'https://cdn.jsdelivr.net/gh/cjyhhstudio-glithh/xpeng-p7-assets@main/',
